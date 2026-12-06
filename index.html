@@ -72,6 +72,16 @@ ul{margin:0 0 12px;padding-left:20px} li{margin:4px 0}
 .three .card{margin:0}
 .three h4{margin-top:0}
 footer{color:var(--dim);font-size:13px;padding:30px 0 40px;border-top:1px solid var(--line);margin-top:30px}
+.log td{font-size:14px}
+.cs-c{display:block;color:var(--dim)}
+.cs-s{display:block;margin-top:4px}
+td.ev{font-size:12.5px;color:var(--dim)}
+a.key{text-decoration:none}
+.role{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.role>div{border-left:3px solid var(--accent);padding:2px 0 2px 12px;font-size:14.5px;min-width:0}
+.role b{display:block;margin:2px 0 4px}
+.rs{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+@media (max-width:760px){.role{grid-template-columns:1fr}}
 .grid2>*,.three>*,.ch>*{min-width:0}
 td code{overflow-wrap:anywhere}
 @media (max-width:760px){table{display:block;overflow-x:auto}}
@@ -81,6 +91,11 @@ td code{overflow-wrap:anywhere}
   .card{border-color:#ccc;padding:14px 16px;margin:10px 0}
   .grid2{grid-template-columns:1fr 1fr !important}
   .three{grid-template-columns:repeat(3,1fr) !important}
+  .role{grid-template-columns:repeat(3,1fr) !important}
+  .log td,.log th{font-size:10.5px;padding:5px 6px}
+  table td,table th{padding:5px 7px}
+  #deep,#s2,#s3{break-before:page}
+  .three li{font-size:10.8px}
   .ch{grid-template-columns:1fr 1fr !important}
   table{display:table}
   figure img{max-height:300px;width:auto;max-width:100%;margin:0 auto}
@@ -155,77 +170,60 @@ td code{overflow-wrap:anywhere}
 
 <section id="log">
   <h2>1 · Individual contribution tracking <span class="pts">Sprints 1–3</span></h2>
-  <p class="lead">For each sprint: the Jira items I worked on, the problems I met and how I handled them, and the evidence. "Owner" marks the items assigned to me in Jira; the other items are shared stories where I did part of the work.</p>
+  <p class="lead">For each sprint: the Jira items I worked on, the challenge in each item and how I solved it, and the evidence. "Owner" marks the items assigned to me in Jira; the other items are shared stories where I did part of the work. Jira keys link to our Jira space (group login needed).</p>
+  <div class="card">
+    <h4 style="margin-top:0">How my role developed</h4>
+    <div class="role">
+      <div><span class="rs">Sprint 1</span><b>Set-up and mock data</b>I installed the tools, built the mock endpoint and the Quest project, and learned how the pieces fit together.</div>
+      <div><span class="rs">Sprint 2</span><b>Owner of the data contract</b>I owned the <code>/live</code> endpoint (SCRUM-52): what the headset receives, in which format, and what happens when the station is offline.</div>
+      <div><span class="rs">Sprint 3</span><b>Connecting data and XR</b>I worked across both layers: KPIs and states in Node-RED, and the panels that show them in Unity, including guided troubleshooting for the operator.</div>
+    </div>
+  </div>
 
   <!-- SPRINT 1 -->
   <div class="card" id="s1">
     <div class="sprint-head"><h3 style="margin:0">Sprint 1 · End-to-end thin slice</h3><span class="dates">27 Oct – 9 Nov · goal partly met</span></div>
-    <table>
-      <tr><th style="width:120px">Jira</th><th>What I did</th></tr>
-      <tr><td><span class="key">SCRUM-1</span></td><td>Installed the full toolchain on macOS: Unity 6.6 with Android Build Support, Node.js, Node-RED, InfluxDB.</td></tr>
-      <tr><td><span class="key">SCRUM-33</span></td><td>Set up the Node-RED mock endpoints <code>GET /live</code> (temperature, pressure, spindle speed with ok/warn/alarm states), <code>/history</code> and <code>/debug/offline</code>, reachable from other devices at <code>http://&lt;laptop-ip&gt;:1880/live</code>.</td></tr>
-      <tr><td><span class="key">SCRUM-37</span></td><td>Built the Unity Mixed Reality project for Android / Meta Quest (OpenXR, HTTP allowed) with the starter-kit panels, and started the first Quest build in the lab.</td></tr>
-      <tr><td><span class="key">SCRUM-16</span></td><td>Contributed to the Sprint 1 summary. Installed InfluxDB 2.10 one sprint early and tested storing the mock values.</td></tr>
+    <table class="log">
+      <tr><th style="width:96px">Jira</th><th style="width:34%">What I did</th><th>Challenge → how I solved it</th><th style="width:96px">Evidence</th></tr>
+      <tr><td><a class="key" href="https://xr2026-g2.atlassian.net/browse/SCRUM-1">SCRUM-1</a></td><td>Installed the full toolchain on macOS: Unity 6.6 with Android Build Support, Node.js, Node-RED, InfluxDB.</td><td><span class="cs-c">Homebrew now installs InfluxDB 3 (the kit needs 2.x), and npm gave permission errors after a sudo install.</span><span class="cs-s">→ Installed exactly version 2.10 and wrote the versions and fixes into the Sprint 1 summary, so every member could set up the same way.</span></td><td class="ev">Sprint 1 summary (attached to SCRUM-16)</td></tr>
+      <tr><td><a class="key" href="https://xr2026-g2.atlassian.net/browse/SCRUM-33">SCRUM-33</a></td><td>Set up the Node-RED mock endpoints <code>GET /live</code> (temperature, pressure, spindle speed with ok/warn/alarm states), <code>/history</code> and <code>/debug/offline</code>.</td><td><span class="cs-c">The headset is a separate device, so an endpoint on <code>localhost</code> is not enough.</span><span class="cs-s">→ Served it on the laptop IP (<code>http://&lt;laptop-ip&gt;:1880/live</code>) and kept <code>/debug/offline</code> to test how the app behaves without data.</span></td><td class="ev">Fig. 2</td></tr>
+      <tr><td><a class="key" href="https://xr2026-g2.atlassian.net/browse/SCRUM-37">SCRUM-37</a></td><td>Built the Unity Mixed Reality project for Android / Meta Quest (OpenXR, HTTP allowed) with the starter-kit panels, and started the first Quest build in the lab.</td><td><span class="cs-c">The first Quest build failed: Gradle needs dl.google.com, and the lab Wi-Fi has no internet.</span><span class="cs-s">→ Found the cause in the build log and set the rule "first build on a network with internet, then switch to the lab network". It became our Sprint 2 action (1) and the app ran on the Quest in Sprint 2.</span></td><td class="ev">Fig. 1</td></tr>
+      <tr><td><a class="key" href="https://xr2026-g2.atlassian.net/browse/SCRUM-16">SCRUM-16</a></td><td>Contributed to the Sprint 1 summary; installed InfluxDB 2.10 one sprint early and tested storing the mock values.</td><td><span class="cs-c">Tutorials took longer than planned and the board was not updated, so the burndown did not show real progress.</span><span class="cs-s">→ Proposed the actions "update the board at every work session" and "write a set-up note with exact versions".</span></td><td class="ev">Sprint 1 summary</td></tr>
     </table>
-    <h4>Challenges and how I handled them</h4>
-    <div class="ch">
-      <div><b>Challenge</b>The first Quest build failed in the lab: the Gradle build needs dl.google.com, and the lab Wi-Fi has no internet.</div>
-      <div><b>Handling</b>Found the cause in the build log and set the rule "first build on a network with internet, then switch to the lab network". It became our Sprint 2 action (1).</div>
-      <div><b>Challenge</b>Homebrew now installs InfluxDB 3, but the course kit needs 2.x; npm permission errors after a sudo install.</div>
-      <div><b>Handling</b>Installed exactly version 2.10 and wrote the versions and fixes into the summary, so every member could set up the same way.</div>
-    </div>
-    <div class="grid2">
-      <figure><img src="s1_unity_mock.jpg" alt="Unity editor in Play mode showing live values from the Node-RED mock endpoint"><figcaption>Unity Play mode: the data panel reads the mock endpoint every second (Sprint 1 summary, Fig. 1).</figcaption></figure>
-      <figure><img src="s1_nodered_json.jpg" alt="JSON returned by the Node-RED mock endpoint"><figcaption>The JSON returned by my mock <code>/live</code> endpoint (Sprint 1 summary, Fig. 2).</figcaption></figure>
+        <div class="grid2">
+      <figure><img src="s1_unity_mock.jpg" alt="Unity editor in Play mode showing live values from the Node-RED mock endpoint"><figcaption>Fig. 1. Unity Play mode: the data panel reads the mock endpoint every second (Sprint 1 summary, Fig. 1).</figcaption></figure>
+      <figure><img src="s1_nodered_json.jpg" alt="JSON returned by the Node-RED mock endpoint"><figcaption>Fig. 2. The JSON returned by my mock <code>/live</code> endpoint (Sprint 1 summary, Fig. 2).</figcaption></figure>
     </div>
   </div>
 
   <!-- SPRINT 2 -->
   <div class="card" id="s2">
     <div class="sprint-head"><h3 style="margin:0">Sprint 2 · Real data through the pipeline</h3><span class="dates">9 – 22 Nov · goal met</span></div>
-    <table>
-      <tr><th style="width:120px">Jira</th><th>What I did</th></tr>
-      <tr><td><span class="key">SCRUM-52</span><br><span class="own">Owner</span></td><td>Built the Node-RED JSON endpoint the headset reads: <code>/live</code> merges the PLC snapshot and the SMC tower data into one list of readings, each with <code>key</code>, <code>label</code>, <code>value</code>, <code>unit</code> and <code>state</code>. It answers <code>503</code> with a clear message when the station is not reachable, instead of hanging.</td></tr>
-      <tr><td><span class="key">SCRUM-49</span></td><td>Connected to the S7-1500 OPC UA server with the Prosys OPC UA Browser, browsed all 85 variables of the data block <code>MESCommunication</code> (ns=3) and confirmed the node ID and data type of every variable we use, e.g. <code>ns=3;s="MESCommunication"."MESPAEA_rVoltage"</code>.</td></tr>
-      <tr><td><span class="key">SCRUM-59</span></td><td>End-to-end check: compared the same values in Prosys, in Node-RED and on the Quest.</td></tr>
+    <table class="log">
+      <tr><th style="width:96px">Jira</th><th style="width:34%">What I did</th><th>Challenge → how I solved it</th><th style="width:96px">Evidence</th></tr>
+      <tr><td><a class="key" href="https://xr2026-g2.atlassian.net/browse/SCRUM-52">SCRUM-52</a><br><span class="own">Owner</span></td><td>Built the Node-RED JSON endpoint the headset reads: <code>/live</code> merges the PLC snapshot and the SMC tower data into one list of readings (<code>key</code>, <code>label</code>, <code>value</code>, <code>unit</code>, <code>state</code>).</td><td><span class="cs-c">Unity's <code>JsonUtility</code> cannot parse a <code>value</code> that is sometimes a number and sometimes a word ("Running", "low"); and a dead station made requests hang.</span><span class="cs-s">→ Kept <code>value</code> numeric and added a separate <code>text</code> field that the app shows when set; the endpoint answers <code>503</code> with a clear message when the station is not reachable.</span></td><td class="ev">Fig. 3</td></tr>
+      <tr><td><a class="key" href="https://xr2026-g2.atlassian.net/browse/SCRUM-49">SCRUM-49</a></td><td>Connected to the S7-1500 OPC UA server with the Prosys OPC UA Browser and browsed all 85 variables of the data block <code>MESCommunication</code> (ns=3).</td><td><span class="cs-c">85 variables with Siemens prefixes (r, i, b, udi…); we did not know which ones matter or their exact node IDs, and the connection needed the right security settings.</span><span class="cs-s">→ Chose the variables useful for an operator (power, status and alarm flags, alarm code, times, unit counters, tower sensors and feeder types) and confirmed each node ID and type in Prosys before using it, e.g. <code>ns=3;s="MESCommunication"."MESPAEA_rVoltage"</code>.</span></td><td class="ev">Node IDs in section 2</td></tr>
+      <tr><td><a class="key" href="https://xr2026-g2.atlassian.net/browse/SCRUM-59">SCRUM-59</a></td><td>End-to-end check: compared the same values in Prosys, in Node-RED and on the Quest; stored them in InfluxDB.</td><td><span class="cs-c">The PLC clock is set to 2015, and the lab network had no internet, blocked local-network access on macOS, and a new laptop IP each session.</span><span class="cs-s">→ Timestamped every point with the laptop clock in Node-RED; used the in-app server address and a USB fallback (<code>adb reverse tcp:1880 tcp:1880</code>).</span></td><td class="ev">Fig. 3, Fig. 4</td></tr>
     </table>
-    <h4>Challenges and how I handled them</h4>
-    <div class="ch">
-      <div><b>Challenge</b>Unity's <code>JsonUtility</code> cannot parse a <code>value</code> that is sometimes a number and sometimes a word ("Running", "low").</div>
-      <div><b>Handling</b>Kept <code>value</code> numeric in Node-RED and added a separate <code>text</code> field; the app shows the text when it is set.</div>
-      <div><b>Challenge</b>The PLC clock is set to 2015, so its timestamps were useless in InfluxDB.</div>
-      <div><b>Handling</b>Timestamped every point with the laptop clock in Node-RED.</div>
-      <div><b>Challenge</b>The lab network: no internet, macOS blocked local-network access, and the laptop IP changed each session.</div>
-      <div><b>Handling</b>Used the in-app server address and a USB fallback (<code>adb reverse tcp:1880 tcp:1880</code>, address 127.0.0.1:1880).</div>
-    </div>
-    <div class="grid2">
-      <figure><img src="s2_headset.jpg" alt="Frames from the headset recording on 17 Nov"><figcaption>Quest headset, 17 Nov: live SIF-401 data, then alarm code 4 shown in red.</figcaption></figure>
-      <figure><img src="s2_influx.jpg" alt="InfluxDB export of tower data"><figcaption>One hour of tower data stored in InfluxDB (bucket <code>sif401</code>, 17 Nov).</figcaption></figure>
+        <div class="grid2">
+      <figure><img src="s2_headset.jpg" alt="Frames from the headset recording on 17 Nov"><figcaption>Fig. 3. Quest headset, 17 Nov: live SIF-401 data, then alarm code 4 shown in red.</figcaption></figure>
+      <figure><img src="s2_influx.jpg" alt="InfluxDB export of tower data"><figcaption>Fig. 4. One hour of tower data stored in InfluxDB (bucket <code>sif401</code>, 17 Nov).</figcaption></figure>
     </div>
   </div>
 
   <!-- SPRINT 3 -->
   <div class="card" id="s3">
     <div class="sprint-head"><h3 style="margin:0">Sprint 3 · Meaningful visualization</h3><span class="dates">23 Nov – 7 Dec · goal met</span></div>
-    <table>
-      <tr><th style="width:120px">Jira</th><th>What I did</th></tr>
-      <tr><td><span class="key">SCRUM-83</span><br><span class="own">Owner</span></td><td>Displayed the live machine data in the new XR dashboard: station status, alarm, alarm code, running and alarm time, and the five magazine towers plus the pallet tower, with ok / warn / alarm colours and a blinking live light.</td></tr>
-      <tr><td><span class="key">SCRUM-95</span></td><td>Interface work: one colour theme with text contrast checked (≥ 4.5 : 1), a PANELS sidebar to show and hide side panels, panels that slide next to the main panel, a "Connect to Node-RED" panel with keypad and recent addresses, and the Help &amp; troubleshooting panel (see section 2).</td></tr>
-      <tr><td><span class="key">SCRUM-89</span></td><td>Supported the history view: added the <code>key</code> parameter to <code>/history</code> (9 variables) and the variable and time-window lists (15 min, 30 min, 1 h, 4 h) in the History panel.</td></tr>
-      <tr><td>Node-RED ⑥</td><td>Built the KPI group: number of cycles, cycle time, alarms today, availability, performance, quality and OEE (section 2). This data-layer work was not split into its own Jira item, which is a lesson for Sprint 4.</td></tr>
+    <table class="log">
+      <tr><th style="width:96px">Jira</th><th style="width:34%">What I did</th><th>Challenge → how I solved it</th><th style="width:96px">Evidence</th></tr>
+      <tr><td><a class="key" href="https://xr2026-g2.atlassian.net/browse/SCRUM-83">SCRUM-83</a><br><span class="own">Owner</span></td><td>Displayed the live machine data in the new XR dashboard: station status, alarm, alarm code, running and alarm time, five magazine towers and the pallet tower, with ok / warn / alarm colours and a blinking live light.</td><td><span class="cs-c">The headset showed all towers as "low" although they were full.</span><span class="cs-s">→ Read the raw sensor values in Node-RED, saw both sensors were true, and inverted the minimum-sensor logic (full / low / empty). Fixed and verified on the station the same day.</span></td><td class="ev">Fig. 7, code in section 2</td></tr>
+      <tr><td><a class="key" href="https://xr2026-g2.atlassian.net/browse/SCRUM-95">SCRUM-95</a></td><td>Interface work requested in the SCRUM-95 comment (network settings, counts, transparency, 3D look): one colour theme, PANELS sidebar, panels that slide next to the main panel, transparent background and raised buttons, a "Connect to Node-RED" panel with keypad and recent addresses, and the Help panel.</td><td><span class="cs-c">The standard Unity dropdowns opened outside the XR raycast and could not be clicked; one colour version made text unreadable.</span><span class="cs-s">→ Built my own list panels from buttons that work with the controller ray; computed the contrast ratio (≥ 4.5 : 1) of every text/background pair before each change and reverted the unreadable version.</span></td><td class="ev">Fig. 5, Fig. 6</td></tr>
+      <tr><td><a class="key" href="https://xr2026-g2.atlassian.net/browse/SCRUM-89">SCRUM-89</a></td><td>Supported the history view: added a <code>key</code> parameter to <code>/history</code> (9 variables) and the variable and time-window lists (15 min, 30 min, 1 h, 4 h).</td><td><span class="cs-c">A 4-hour window has thousands of raw points, too many for the headset, and each variable needs its own unit.</span><span class="cs-s">→ Let InfluxDB average the window into about 120 points (Flux <code>aggregateWindow</code>) and return label and unit per key.</span></td><td class="ev">Fig. 6</td></tr>
+      <tr><td><span class="key">Node-RED ⑥</span></td><td>Built the KPI group: number of cycles, cycle time, alarms today, availability, performance, quality and OEE (section 2).</td><td><span class="cs-c">The station was often idle, so few cycles; long pauses would ruin the average. This work also had no Jira item of its own.</span><span class="cs-s">→ Ignored gaps over 300 s and used the best observed cycle until the ideal time is confirmed. Lesson for Sprint 4: create the item first.</span></td><td class="ev">Section 2</td></tr>
     </table>
-    <h4>Challenges and how I handled them</h4>
-    <div class="ch">
-      <div><b>Challenge</b>The standard Unity dropdowns opened their lists outside the XR raycast, so they could not be clicked in the headset.</div>
-      <div><b>Handling</b>Replaced them with my own list panels built from buttons, which work with the controller ray.</div>
-      <div><b>Challenge</b>The headset showed all towers as "low" although they were full.</div>
-      <div><b>Handling</b>Read the raw sensor values in Node-RED, saw both sensors were true, and inverted the minimum-sensor logic (full / low / empty). Fixed and verified the same day.</div>
-      <div><b>Challenge</b>Many colour versions of the dashboard; one version made text unreadable.</div>
-      <div><b>Handling</b>Computed the contrast ratio of each text and background pair before every change and reverted the unreadable version.</div>
-    </div>
-    <figure><img src="s3_before.jpg" alt="Earlier dashboard version with production panel and blue grab bars"><figcaption>Start of Sprint 3: the tutorial layout with a production panel and blue grab bars.</figcaption></figure>
-    <figure><img src="s3_dashboard.jpg" alt="New dashboard: History, SIF-401 with PANELS sidebar, KPIs, Connect to Node-RED"><figcaption>End of Sprint 3 (Unity editor, before connecting): History · SIF-401 with the PANELS sidebar · KPIs · Connect to Node-RED.</figcaption></figure>
-    <figure style="max-width:620px"><img src="s3_headset_live.jpg" alt="Quest view with live data"><figcaption>Quest view with live data, 2 Dec. The "low" towers are the sensor bug described above, found in the headset and fixed that day.</figcaption></figure>
+        <figure><img src="s3_before.jpg" alt="Earlier dashboard version with production panel and blue grab bars"><figcaption>Fig. 5. Start of Sprint 3: the tutorial layout with a production panel and blue grab bars.</figcaption></figure>
+    <figure><img src="s3_dashboard.jpg" alt="New dashboard: History, SIF-401 with PANELS sidebar, KPIs, Connect to Node-RED"><figcaption>Fig. 6. End of Sprint 3 (Unity editor, before connecting): History · SIF-401 with the PANELS sidebar · KPIs · Connect to Node-RED.</figcaption></figure>
+    <figure style="max-width:620px"><img src="s3_headset_live.jpg" alt="Quest view with live data"><figcaption>Fig. 7. Quest view with live data, 2 Dec. The "low" towers are the sensor bug described above, found in the headset and fixed that day.</figcaption></figure>
   </div>
 </section>
 
@@ -281,6 +279,19 @@ else if (inAlarm &amp;&amp; alarmCode == 7)
   </div>
 
   <div class="card">
+    <h4>Alternatives I considered</h4>
+    <table>
+      <tr><th style="width:26%">Decision</th><th style="width:30%">Alternative</th><th>Why I chose as I did</th></tr>
+      <tr><td>Where to compute the KPIs</td><td>In the Unity app</td><td>Every client would repeat the logic, the values could not be checked without a headset build, and nothing would be stored for the history. Node-RED computes them once, they appear in <code>/live</code> and InfluxDB automatically.</td></tr>
+      <tr><td></td><td>As InfluxDB (Flux) tasks</td><td>Good for long aggregations, but they only see the stored 5-second points and add another tool to maintain. The live KPIs need the 2-second PLC data. A daily OEE task in InfluxDB is a possible later addition.</td></tr>
+      <tr><td>Ideal cycle time for performance</td><td>A fixed value from the station documentation</td><td>We have no confirmed value yet. The best observed cycle keeps performance ≤ 100 % and is easy to replace by a fixed value later (a flow setting). The limit is stated below.</td></tr>
+      <tr><td>Where the alarm texts live</td><td>A table in Node-RED, sent with <code>/live</code></td><td>For now the texts are in Unity, next to the steps and layout they belong to. When we get the full alarm list, moving the table to Node-RED would let us change texts without a new APK; that is a candidate for Sprint 4.</td></tr>
+      <tr><td>How the Help panel appears</td><td>A pop-up that covers the dashboard</td><td>A pop-up would hide the values the operator needs while fixing the problem. A side panel that opens by itself next to the main panel, and can be minimised, keeps both in view.</td></tr>
+      <tr><td>Selecting variables and windows</td><td>Unity's standard dropdown</td><td>Its list opens outside the XR raycast, so it cannot be clicked in the headset. Custom lists made of buttons work with the controller ray.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
     <h4>Why I did it this way</h4>
     <ul>
       <li><b>Logic in Node-RED, presentation in Unity.</b> KPIs and states are computed once, at one place, and can be checked in a browser (<code>/live</code>) without a headset build. Any other client gets the same numbers.</li>
@@ -316,17 +327,29 @@ else if (inAlarm &amp;&amp; alarmCode == 7)
     <div class="card">
       <h4>What I will do differently in Sprint 4</h4>
       <ul>
-        <li>Create a Jira item or sub-task before I start a piece of work, and add a screenshot or comment as evidence when I finish.</li>
-        <li>Build and install the APK at every lab session; an item is done only after a headset test.</li>
-        <li>Run the first user test with a short task list, and confirm the ideal cycle time and the full alarm list at the lab.</li>
-        <li>Walk my teammates through the Node-RED KPI group, so everyone can answer questions on it at the final presentation.</li>
+        <li><b>Create the Jira item first.</b> A sub-task before I start, and a screenshot or comment as evidence when I finish (my KPI work had no item).</li>
+        <li><b>Headset test before Done.</b> Build and install the APK at every lab session (Sprint 1 review: 3/5 because the app was not on the Quest yet).</li>
+        <li><b>User test with tasks.</b> At least one person outside the group: read a value, change the history window, solve a shown alarm.</li>
+        <li><b>Reconnect and missing data.</b> Test unplugging the network during use, as the PO recommends.</li>
+        <li><b>Share the KPI group.</b> Walk my teammates through it, so everyone can answer questions on it at the final presentation.</li>
       </ul>
     </div>
+  </div>
+  <div class="card">
+    <h4 style="margin-top:0">Feedback my Sprint 4 plan builds on</h4>
+    <table>
+      <tr><th style="width:30%">Feedback</th><th>What I take from it</th></tr>
+      <tr><td>Sprint 1 review: 3 / 5</td><td>The thin slice worked in the editor but not on the Quest. A feature only counts when it runs on the headset, so every item ends with a headset test.</td></tr>
+      <tr><td>Sprint 2 review: 5 / 5; PO comment "Please submit the summary"</td><td>The increment was right, but delivery matters too: submit on time and check the submission in Studium.</td></tr>
+      <tr><td>External user test, 2 Dec (comment on <a href="https://xr2026-g2.atlassian.net/browse/SCRUM-101">SCRUM-101</a>)</td><td>"Quick and easy to understand", the colour scheme worked; the user first wanted rounded panels, until finding out the panels can be moved. Next test: tell users the panels can be grabbed, and measure task time, not only opinions.</td></tr>
+      <tr><td>Comment on <a href="https://xr2026-g2.atlassian.net/browse/SCRUM-95">SCRUM-95</a> (counts, OEE, error count, network settings, transparency)</td><td>Done in Sprint 3 (KPI panel, alarms today, Connect to Node-RED panel, transparent theme). Next: confirm the ideal cycle time so OEE is meaningful.</td></tr>
+      <tr><td>PO's Sprint 4 focus (announcement, 3 Dec)</td><td>Stretch goals, reconnect and error handling, a first user test with someone outside the group, and recorded history in InfluxDB, all reflected in the plan above.</td></tr>
+    </table>
   </div>
 </section>
 
 </main>
 
-<footer><div class="wrap">Md Shamim Hasan · MSc Industrial Analytics, Uppsala University · IPP 1, version of 7 Dec 2026. This portfolio is extended in IPP 2 (Sprint 4 and peer feedback).</div></footer>
+<footer><div class="wrap">Md Shamim Hasan · MSc Industrial Analytics, Uppsala University · IPP 1, version of 6 Dec 2026. This portfolio is extended in IPP 2 (Sprint 4 and peer feedback).</div></footer>
 </body>
 </html>

@@ -72,8 +72,6 @@ ul{margin:0 0 12px;padding-left:20px} li{margin:4px 0}
 .three .card{margin:0}
 .three h4{margin-top:0}
 footer{color:var(--dim);font-size:13px;padding:30px 0 40px;border-top:1px solid var(--line);margin-top:30px}
-ol.steps{margin:6px 0 4px;padding-left:22px}
-ol.steps li{margin:7px 0}
 .log td{font-size:14px}
 .cs-c{display:block;color:var(--dim)}
 .cs-s{display:block;margin-top:4px}
@@ -135,7 +133,6 @@ td code{overflow-wrap:anywhere}
   <a href="#s3">Sprint 3</a>
   <a href="#deep">2 · Technical contribution</a>
   <a href="#self">3 · Self-assessment</a>
-  <a href="#sprint4">Sprint 4 plan</a>
 </div></nav>
 
 <main class="wrap">
@@ -351,65 +348,8 @@ else if (inAlarm &amp;&amp; alarmCode == 7)
   </div>
 </section>
 
-<section id="sprint4">
-  <h2>Sprint 4 · My work plan <span class="pts">7 – 18 Dec · updated as I go</span></h2>
-  <p class="lead">Sprint goal (agreed with the PO): stretch goals in progress, a first test with at least one user outside the group, and enough history in InfluxDB for the historical query. This is my own worklist; every step becomes a Jira sub-task, and I add a screenshot or comment as evidence when it is done.</p>
-
-  <div class="card">
-    <div class="sprint-head"><h3 style="margin:0">1 · Reconnect and error handling</h3><span class="dates">Unity + data · 3 pts · owner: me</span></div>
-    <p><b>Done when:</b> the app on the Quest recovers by itself within about 10 s after Wi-Fi, Node-RED, InfluxDB or the station drops, without restarting the app.</p>
-    <ol class="steps">
-      <li><b>Measure today's behaviour.</b> While the app runs: turn Wi-Fi off and on, restart Node-RED, stop InfluxDB, and disconnect the station. Write down what each panel shows and how long recovery takes.</li>
-      <li><b>Retry with back-off</b> in <code>StationApiClient.cs</code>: retry after 3 s, then 6, 12, up to 30 s; reset to the normal 1 s poll after the first success. Show "Reconnecting in X s" on the status line.</li>
-      <li><b>Keep the last good values</b> on screen, greyed out with "last update hh:mm:ss", instead of empty rows.</li>
-      <li><b>History panel:</b> retry on failure and show a clear text, e.g. "History not available: InfluxDB offline", without clearing the old graph.</li>
-      <li><b>Node-RED <code>/health</code></b> endpoint that reports PLC, SMC API and InfluxDB separately, so the Help panel can say which part is down.</li>
-      <li><b>Test on the Quest</b> with the four cases from step 1 and record a short video as evidence.</li>
-    </ol>
-  </div>
-
-  <div class="card">
-    <div class="sprint-head"><h3 style="margin:0">2 · Meaningful OEE: ideal cycle time and per-day view</h3><span class="dates">Data · 3 pts · owner: me</span></div>
-    <p><b>Done when:</b> performance and OEE use a confirmed ideal cycle time, and the app shows OEE for today and the last days.</p>
-    <ol class="steps">
-      <li><b>Get the ideal cycle time</b> for SIF-401 from the lab staff or the station documentation. If none exists, measure 20 cycles while the station produces and use the best stable value.</li>
-      <li><b>Make it a setting</b> in Node-RED (flow variable <code>idealCycleS</code>) instead of the best observed cycle, and note the source of the value.</li>
-      <li><b>Per-day KPIs:</b> a Flux query that groups by day (<code>aggregateWindow(every: 1d)</code>) for OEE, cycles and alarms, exposed as new <code>/history</code> keys.</li>
-      <li><b>Unity:</b> show "Today" and "Yesterday" OEE in the KPI panel, and add a "7 days" option in the History panel.</li>
-      <li><b>Check the numbers by hand:</b> compare counters at the start and end of a recording with the computed OEE.</li>
-      <li><b>Evidence:</b> screenshot of the KPI panel with live values and a code excerpt for IPP 2.</li>
-    </ol>
-  </div>
-
-  <div class="card">
-    <h3 style="margin-top:0">3 · Shared group work</h3>
-    <ol class="steps">
-      <li><b>Jira:</b> enter the Sprint 4 backlog with sub-tasks, points and owners; move Done to the last board column; update at every work session.</li>
-      <li><b>Record history:</b> help Roger record at least 30 minutes while the station produces, and check the history query on that data.</li>
-      <li><b>First user test:</b> one person outside the group, about 15 minutes, five tasks (read the station status, find the tower to refill, show power for the last hour, find the OEE, follow the Help panel for an alarm). My role: note-taker. Turn each finding into a Jira item.</li>
-      <li><b>Build and install the APK</b> at every lab session; a story is Done only after a headset test.</li>
-      <li><b>Sprint 4 summary:</b> send my individual notes and screenshots to Roger by Wed 16 Dec; the group PDF is due <b>Thu 17 Dec, 23:59</b>.</li>
-      <li><b>Contribution check-in</b> (individual, ungraded) in Studium by <b>Fri 18 Dec, 23:59</b>.</li>
-    </ol>
-  </div>
-
-  <div class="card">
-    <h3 style="margin-top:0">Timeline</h3>
-    <table>
-      <tr><th style="width:24%">Day</th><th>Plan</th></tr>
-      <tr><td>Thu 10 Dec</td><td>Sprint 4 backlog into Jira; IPP 1 peer review (due Sun 13 Dec).</td></tr>
-      <tr><td>Fri 11 – Sun 13 Dec</td><td>Reconnect logic and <code>/health</code> endpoint (works without the station).</td></tr>
-      <tr><td>Mon 14 Dec (lab)</td><td>Test reconnect on the Quest; ask for the ideal cycle time; record production history.</td></tr>
-      <tr><td>Tue 15 Dec</td><td>Per-day OEE in Node-RED and Unity; check the numbers.</td></tr>
-      <tr><td>Wed 16 Dec (lab)</td><td>First user test; build and install the APK; send notes for the summary.</td></tr>
-      <tr><td>Thu 17 Dec</td><td>Sprint 4 summary PDF submitted (group).</td></tr>
-      <tr><td>Fri 18 Dec</td><td>Sprint 4 review: demo on the Quest, user-test findings, plan for 19 Dec – 8 Jan. Contribution check-in.</td></tr>
-    </table>
-  </div>
-</section>
-
 </main>
 
-<footer><div class="wrap">Md Shamim Hasan · MSc Industrial Analytics, Uppsala University · IPP 1 submitted 6 Dec 2026 (the assessed version is the PDF in Studium); Sprint 4 work plan added 10 Dec 2026. This portfolio is extended in IPP 2.</div></footer>
+<footer><div class="wrap">Md Shamim Hasan · MSc Industrial Analytics, Uppsala University · IPP 1, version of 6 Dec 2026. This portfolio is extended in IPP 2 (Sprint 4 and peer feedback).</div></footer>
 </body>
 </html>
